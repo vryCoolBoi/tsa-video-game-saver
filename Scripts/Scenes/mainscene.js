@@ -745,6 +745,7 @@ export default class MainScene extends Phaser.Scene {
     this.playerProjectiles.add(proj); // Use separate group!
 
     proj.body.allowGravity = false;
+    proj.flipX = this.player.flipX ? true : false;
     const velocity = this.player.flipX ? -400 : 400;
     proj.body.setVelocityX(velocity);
 
