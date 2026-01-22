@@ -18,7 +18,6 @@ export default class Menu extends Phaser.Scene {
     // Title text
     this.add.image(width / 2, height / 2 - 10, "title")
 
-    const optionsbutton = this.add.image(width / 2, height / 2 + 50, "options").setScale(1.25).setOrigin(0.5).setInteractive({ useHandCursor: true })
 
     // Play button
     const playButton = this.add.image(width / 2, height / 2 + 20, "play").setScale(1.25)
@@ -35,21 +34,10 @@ export default class Menu extends Phaser.Scene {
     });
 
     playButton.on('pointerdown', () => {
-      this.scene.start('overworld');
+      this.scene.start('MainScene');
     });
     // Hover effects
-    optionsbutton.on('pointerover', () => {
-      optionsbutton.setTexture("options_yellow");
-    });
-
-    optionsbutton.on('pointerout', () => {
-      optionsbutton.setTexture("options");
-    });
-
-    optionsbutton.on('pointerdown', () => {
-      this.scene.pause()
-      this.scene.launch('Options');
-    });
+ 
     this.frame = this.add.image(0, 0, "frame").setOrigin(0, 0)
   }
 }

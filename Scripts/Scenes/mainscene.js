@@ -88,6 +88,7 @@ export default class MainScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('map', 'Assets/Map/firstlevel.tmj');
     this.load.image('tiles', 'Assets/Map/tileset.png');
     this.load.image('spikes', 'Assets/Map/spikes.png');
+    this.load.image('projectile', 'Assets/projectile.png');
 
   }
   create() {
@@ -739,7 +740,7 @@ export default class MainScene extends Phaser.Scene {
     this.projectileCooldownStart = time;
 
     this.lastFiredTime = time;
-    const proj = this.add.rectangle(this.player.x, this.player.y, 10, 10, 0x00ffff);
+    const proj = this.add.sprite(this.player.x, this.player.y,"projectile");
     this.physics.add.existing(proj);
     this.playerProjectiles.add(proj); // Use separate group!
 
